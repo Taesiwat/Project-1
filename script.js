@@ -6,6 +6,7 @@
    ------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initMatrixRain();
     initForecastChart();
     initWelfareSimulator();
 });
@@ -387,4 +388,83 @@ function drawSupplyDemandGraph(ctx, width, height, wedge, Qt) {
     }
 
     ctx.setLineDash([]); // Reset line dash
+}
+
+/* =============================================================
+   3. MATRIX CODE BACKGROUND (ECONOMIST THEME)
+   ============================================================= */
+
+function initMatrixRain() {
+    const canvas = document.getElementById('matrixBg');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    
+    // Set canvas size to screen size
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Characters: numbers, letters, and quantitative/economic symbols
+    const chars = '0123456789$€¥£%📈📉ΣΔβλπABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const fontSize = 14;
+    
+    // Columns count
+    let columns = Math.floor(canvas.width / fontSize) + 1;
+    
+    // Y-coordinate drops array
+    let drops = [];
+    for (let x = 0; x < columns; x++) {
+        drops[x] = Math.random() * -100; // start off-screen randomly
+    }
+
+    // Colors: matrix green (emerald) and cyan mixed
+    const colors = ['#00F29E', '#00E5FF', '#00F29E', '#00C4FF'];
+
+    function draw() {
+        // Subtle semi-transparent black trail to create fading effect
+        ctx.fillStyle = 'rgba(8, 11, 16, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = fontSize + 'px "JetBrains Mono", monospace';
+
+        for (let i = 0; i < drops.length; i++) {
+            // Pick a random symbol
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            
+            // Give drops slight color variations
+            ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+
+            // Draw character
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            // Move drop down
+            drops[i]++;
+
+            // Reset drop to top randomly if it reaches bottom
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+        }
+    }
+
+    // Limit matrix drawing rate for smooth rendering without performance hogging
+    let lastTime = 0;
+    const fps = 30;
+    const interval = 1000 / fps;
+
+    function animate(time) {
+        requestAnimationFrame(animate);
+        const delta = time - lastTime;
+        if (delta >= interval) {
+            lastTime = time - (delta % interval);
+            draw();
+        }
+    }
+    
+    // Start animation
+    requestAnimationFrame(animate);
 }
