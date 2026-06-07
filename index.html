@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siwat Teimmtad | Creator & Economist</title>
+    <!-- Google Fonts: JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN for interactive econ visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">ST<span class="dot">.</span></a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-glow"></div>
+            <div class="hero-container">
+                <div class="badge">ECONOMIST & QUANTITATIVE CREATOR</div>
+                <h1 class="hero-title">Siwat Teimmtad</h1>
+                <p class="hero-subtitle">Synthesizing macro-data, game theory, and policy simulation.</p>
+                <p class="hero-description">
+                    Specialized in applied econometrics, policy modeling, and complex system simulators. 
+                    I translate raw economic indicators into clear, interactive narratives that drive informed decision-making.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">Explore Simulations</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expertise Overview -->
+        <section id="about" class="about-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="number">01.</span> Core Expertise</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <h3>Econometric Modeling</h3>
+                    <p>Building timeseries and panel data models to estimate economic interactions and causal effects.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <h3>Game Theoretic Analysis</h3>
+                    <p>Simulating strategic scenarios, pricing strategies, market design, and auction equilibrium points.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <h3>Policy Optimization</h3>
+                    <p>Evaluating fiscal policies, tariffs, subsidies, and tax structures to maximize overall social welfare.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects / Interactive Applications -->
+        <section id="projects" class="projects-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="number">02.</span> Projects & Interactive Demos</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <!-- Project 1: Macro Forecasting Dashboard -->
+            <div class="project-container">
+                <div class="project-content">
+                    <div class="project-tag">PROJECT 01 / SIMULATION</div>
+                    <h3 class="project-title">Macroeconomic Forecasting Dashboard</h3>
+                    <p class="project-desc">
+                        An interactive simulator that models quarterly economic outcomes based on monetary policy stances. 
+                        Toggle between different central bank strategies to see projected inflation, GDP growth, and employment curves.
+                    </p>
+                    <div class="control-panel">
+                        <span class="control-label">Select Policy Stance:</span>
+                        <div class="button-group">
+                            <button class="stance-btn active" data-stance="baseline">Baseline (Neutral)</button>
+                            <button class="stance-btn" data-stance="hawkish">Hawkish (Tight)</button>
+                            <button class="stance-btn" data-stance="dovish">Dovish (Loose)</button>
+                        </div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-val" id="gdp-val">2.4%</div>
+                            <div class="metric-lbl">GDP Growth (Q4)</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-val" id="inf-val">2.1%</div>
+                            <div class="metric-lbl">Inflation Rate</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-val" id="unemp-val">4.2%</div>
+                            <div class="metric-lbl">Unemployment</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-visual">
+                    <div class="chart-container">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Policy Impact Simulator -->
+            <div class="project-container reverse">
+                <div class="project-content">
+                    <div class="project-tag">PROJECT 02 / MODEL</div>
+                    <h3 class="project-title">Policy Welfare Simulator</h3>
+                    <p class="project-desc">
+                        A real-time supply and demand framework simulating the economic impact of tax policy. 
+                        Adjust the tax rate to see deadweight loss, tax revenues, and changes to consumer/producer welfare.
+                    </p>
+                    <div class="simulator-sliders">
+                        <div class="slider-group">
+                            <label for="taxRange">Tax Rate ($ per unit): <span id="taxValue">$2.00</span></label>
+                            <input type="range" id="taxRange" min="0" max="8" step="0.5" value="2">
+                        </div>
+                        <div class="slider-group">
+                            <label for="tariffRange">Tariff Rate ($ per unit): <span id="tariffValue">$1.00</span></label>
+                            <input type="range" id="tariffRange" min="0" max="5" step="0.25" value="1">
+                        </div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card glow-emerald">
+                            <div class="metric-val" id="welfare-val">$245.00</div>
+                            <div class="metric-lbl">Total Surplus</div>
+                        </div>
+                        <div class="metric-card glow-cyan">
+                            <div class="metric-val" id="revenue-val">$80.00</div>
+                            <div class="metric-lbl">Tax Revenue</div>
+                        </div>
+                        <div class="metric-card glow-rose">
+                            <div class="metric-val" id="dwl-val">$15.00</div>
+                            <div class="metric-lbl">Deadweight Loss</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-visual">
+                    <div class="welfare-chart-container">
+                        <!-- Custom supply and demand visualizer using SVGs/canvas -->
+                        <canvas id="welfareChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="number">03.</span> Get In Touch</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-glow"></div>
+                <h3 class="contact-title">Let's collaborate on data-driven policy design</h3>
+                <p class="contact-description">
+                    Whether you are looking for quantitative economic models, policy impact studies, or interactive data visualizations, 
+                    I'm always open to discussing research and consulting opportunities.
+                </p>
+                <div class="contact-methods">
+                    <a href="mailto:siwat.t@example.com" class="contact-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        siwat.t@example.com
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="contact-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        GitHub Profile
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Siwat Teimmtad. Built with JetBrains Mono. All rights reserved.</p>
+    </footer>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
